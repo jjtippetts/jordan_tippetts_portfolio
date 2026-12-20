@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { publishedPosts, postUrl } from '../lib/site';
+const current = (await publishedPosts()).filter((post) => !post.data.sample && post.data.status === 'In progress');
+---
+<Base title="Now" section="now">
+  <div class="shell inner-page narrow-page">
+    <header class="page-heading"><p class="eyebrow">Life in progress</p><h1>Right now<span>.</span></h1><p>A place for current projects, interests, and things I'm exploring.</p></header>
+    <div class="prose">
+      <h2>Currently working on</h2>
+      {current.length ? <ul>{current.map((post) => <li><a href={postUrl(post)}>{post.data.title}</a> — {post.data.description}</li>)}</ul> : <p>Project updates coming soon.</p>}
+      <h2>What I'm learning</h2><p>More notes on the way.</p>
+      <h2>From the journal</h2><p>In the meantime, <a href="/journal/">browse the collection</a> to see the latest additions.</p>
+    </div>
+  </div>
+</Base>

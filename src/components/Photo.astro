@@ -1,0 +1,27 @@
+---
+interface Props {
+  image?: string;
+  alt?: string;
+  illustration?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { image, alt, illustration = 'forest', class: className = '', eager = false } = Astro.props;
+const descriptions: Record<string, string> = {
+  forest: 'Mist among evergreens in a mossy Pacific Northwest forest',
+  bird: 'Illustration of a kingfisher perched above water',
+  curry: 'Illustration of a bowl of chickpea curry',
+  workshop: 'Illustration of a cedar birdhouse and woodworking tools on a bench',
+  desk: 'Illustration of a laptop and notebook on a desk',
+  mountain: 'Illustration of a still lake beneath a Cascade mountain ridge',
+};
+const positions: Record<string, [number, number]> = { forest: [0, 0], bird: [1, 0], curry: [2, 0], workshop: [0, 1], desk: [1, 1], mountain: [2, 1] };
+const [column, row] = positions[illustration] ?? positions.forest;
+---
+<div class:list={['photo', !image && 'photo-' + illustration, className]}>
+  {image ?
+    <img class="actual-photo" src={image} alt={alt || ''} loading={eager ? 'eager' : 'lazy'} decoding="async" /> :
+    <div class="illustration-frame" role="img" aria-label={alt || descriptions[illustration] || descriptions.forest}>
+      <img src="/images/editorial-illustrations.webp" class="illustration-sheet" alt="" aria-hidden="true" style={`--image-column: ${column}; --image-row: ${row}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </div>}
+</div>

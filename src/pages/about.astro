@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+---
+<Base title="About" section="about">
+  <div class="shell inner-page">
+    <div class="about-layout">
+      <div class="page-heading">
+        <p class="eyebrow">A little introduction</p>
+        <h1>Hey, I'm Jordan<span>.</span></h1>
+        <p>A developer with a background in biology, an appreciation for the outdoors, and a love of making things.</p>
+        <div class="prose">
+          <p>I have a bachelor's degree in biology and a master's degree in computer science. I enjoy the intersection of curiosity, creativity, and problem-solving — whether I'm writing code, learning a new recipe, observing birds, or building something in the workshop.</p>
+          <p>This website is a place to keep track of those interests and share what I'm learning along the way. It's less about having everything figured out and more about enjoying the process.</p>
+          <h2>Let's connect.</h2>
+          <p>Have a question, an idea, or a project to share? I'd love to hear from you.</p>
+        </div>
+        <div class="hero-actions"><a class="button primary" href="mailto:jjtippetts@gmail.com">Send an email <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/jjtippetts">GitHub <span aria-hidden="true">→</span></a><a class="text-link" href="/Jordan_Tippetts_Resume.pdf">Résumé <span aria-hidden="true">→</span></a></div>
+      </div>
+      <figure class="about-photo"><Photo illustration="mountain" eager /><figcaption>Pacific Northwest-inspired illustration.</figcaption></figure>
+    </div>
+  </div>
+</Base>

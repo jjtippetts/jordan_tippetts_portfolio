@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import TopicNav from '../../components/TopicNav.astro';
+import PostCard from '../../components/PostCard.astro';
+import { categories, publishedPosts } from '../../lib/site';
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return categories.map((category) => ({ params: { category: category.id }, props: { category, posts: posts.filter((post) => post.data.category === category.id) } }));
+}
+const { category, posts } = Astro.props;
+---
+<Base title={category.title} description={category.description} section="journal">
+  <div class="shell inner-page">
+    <header class="topic-hero">
+      <div class="page-heading"><a class="back-link" href="/journal/">← All entries</a><p class="eyebrow">{category.label}</p><h1>{category.title}<span>.</span></h1><p>{category.description}</p></div>
+      <Photo illustration={category.illustration} eager />
+    </header>
+    <TopicNav active={category.id} />
+    <p class="result-count">{posts.length} {posts.length === 1 ? 'entry' : 'entries'}</p>
+    {posts.length ? <div class="posts-grid">{posts.map((post) => <PostCard {post} />)}</div> : <p class="empty-state">Nothing here yet. More entries will be added over time.</p>}
+  </div>
+</Base>

@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopicNav from '../../components/TopicNav.astro';
+import PostCard from '../../components/PostCard.astro';
+import { publishedPosts } from '../../lib/site';
+const posts = await publishedPosts();
+---
+<Base title="Journal" section="journal">
+  <div class="shell inner-page">
+    <header class="page-heading"><p class="eyebrow">The collection</p><h1>The journal<span>.</span></h1><p>Notes from the kitchen, workshop, field, and everywhere in between.</p></header>
+    <div class="journal-controls">
+      <TopicNav />
+      <div class="journal-search" hidden data-search-control>
+        <label for="search-posts">Search entries</label>
+        <input id="search-posts" type="search" placeholder="Search entries…" autocomplete="off" />
+      </div>
+    </div>
+    <p class="result-count" role="status" id="result-count">{posts.length} {posts.length === 1 ? 'entry' : 'entries'}</p>
+    <div class="posts-grid" id="journal-entries">{posts.map((post) => <PostCard {post} />)}</div>
+    <p id="no-results" class="empty-state" hidden>No matching entries. Try a different search.</p>
+  </div>
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#search-posts');
+  const wrapper = document.querySelector<HTMLElement>('[data-search-control]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-post-card]'));
+  const count = document.getElementById('result-count');
+  const empty = document.getElementById('no-results');
+  if (input && wrapper && count && empty) {
+    wrapper.hidden = false;
+    const filter = () => {
+      const query = input.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        card.hidden = !(card.dataset.search || '').includes(query);
+        if (!card.hidden) visible++;
+      });
+      count.textContent = visible + (visible === 1 ? ' entry' : ' entries');
+      empty.hidden = visible !== 0;
+    };
+    input.addEventListener('input', filter);
+    filter();
+  }
+</script>

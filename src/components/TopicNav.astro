@@ -1,0 +1,8 @@
+---
+import { categories, topicUrl } from '../lib/site';
+const { active } = Astro.props;
+---
+<nav class="topic-nav" aria-label="Journal topics">
+  <a class:list={[!active && 'selected']} aria-current={!active ? 'page' : undefined} href="/journal/">All entries</a>
+  {categories.map((category) => <a href={topicUrl(category.id)} class:list={[active === category.id && 'selected']} aria-current={active === category.id ? 'page' : undefined}>{category.label}</a>)}
+</nav>

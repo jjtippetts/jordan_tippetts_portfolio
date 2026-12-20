@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string; section?: 'home' | 'journal' | 'about' | 'now'; }
+const { title, description = 'A personal journal by Jordan Tippetts. Photography, cooking, woodworking, software, and time spent outdoors.', section } = Astro.props;
+const nav = [
+  { label: 'Home', href: '/', id: 'home' },
+  { label: 'Journal', href: '/journal/', id: 'journal' },
+  { label: 'About', href: '/about/', id: 'about' },
+  { label: 'Now', href: '/now/', id: 'now' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Jordan Tippetts" />
+    <meta name="theme-color" content="#f6f3eb" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title ? title + ' | Jordan Tippetts' : 'Jordan Tippetts — A life of curiosity'}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="/" aria-label="Jordan Tippetts, home">
+          <span class="monogram" aria-hidden="true">jt<span>.</span></span>
+          <span class="wordmark-name">Jordan Tippetts</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {nav.map((item) => <a href={item.href} class:list={[section === item.id && 'active']} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+        <a class="header-contact" href="mailto:jjtippetts@gmail.com">Say hello <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div><a class="footer-name" href="/">Jordan Tippetts<span>.</span></a><p>A personal collection of things made, learned and discovered.</p></div>
+        <div class="footer-links"><a href="/journal/">Journal</a><a href="/about/">About</a><a href="/now/">Now</a><a href="mailto:jjtippetts@gmail.com">Email <span aria-hidden="true">→</span></a></div>
+        <p class="copyright">© {new Date().getFullYear()} Jordan Tippetts</p>
+      </div>
+    </footer>
+  </body>
+</html>

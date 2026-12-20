@@ -1,0 +1,19 @@
+---
+import Photo from './Photo.astro';
+import { categoryFor, postUrl, formatDate, type Post } from '../lib/site';
+interface Props { post: Post; eager?: boolean }
+const { post, eager = false } = Astro.props;
+const { data } = post;
+const category = categoryFor(data.category);
+---
+<article class="post-card" data-post-card data-search={`${data.title} ${data.description} ${category.label} ${data.tags.join(' ')}`.toLowerCase()}>
+  <a class="post-link" href={postUrl(post)}>
+    <Photo image={data.image} alt={data.imageAlt} illustration={data.illustration || category.illustration} {eager} />
+    <div class="post-card-body">
+      <div class="post-meta"><span>{category.label}</span><span class="meta-dot" aria-hidden="true"></span><time datetime={data.date.toISOString()}>{formatDate(data.date)}</time></div>
+      <h3>{data.title}</h3>
+      <p>{data.description}</p>
+      <div class="post-card-foot"><span>{data.sample ? 'Sample entry' : (data.status || 'Read entry')}</span><span aria-hidden="true">→</span></div>
+    </div>
+  </a>
+</article>
